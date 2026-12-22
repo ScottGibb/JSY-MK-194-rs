@@ -4,12 +4,20 @@ use crate::modbus::protocol::extract_modbus_response_header;
 use crate::{ModbusErrorResponse, hal::*};
 
 impl<Serial: ReadWrite> JsyMk194g<Serial> {
+    #[cfg(any(feature = "std-sync", feature = "tokio-async"))]
     #[maybe_async::maybe_async]
-    pub(crate) async fn write_buffer(&mut self, buffer: &[u8]) -> Result<(), JSYMk194Error> {
-        self.serial
-            .write_all(buffer)
-            .await
-            .map_err(|e| JSYMk194Error::Io(e.kind()))?;
+    pub(crate) async fn write_buffer(&mut self, buffer: &[u8]) -> std::io::Result<()> {
+        self.serial.write_all(buffer).await
+    }
+
+    // ReadExactError::from wraps a transport failure in Other, never UnexpectedEof.
+    #[cfg(any(feature = "sync", feature = "async"))]
+    #[maybe_async::maybe_async]
+    pub(crate) async fn write_buffer(
+        &mut self,
+        buffer: &[u8],
+    ) -> Result<(), ReadExactError<Serial::Error>> {
+        self.serial.write_all(buffer).await?;
         Ok(())
     }
 
