@@ -1,0 +1,8 @@
+[workspace]
+# Runtime modes are mutually exclusive. Only embedded modes support defmt.
+semver_check_features = [
+    ["default"],
+    ["tokio-async", "advanced", "serde"],
+    ["sync", "advanced", "serde", "defmt"],
+    ["async", "advanced", "serde", "defmt"],
+]
