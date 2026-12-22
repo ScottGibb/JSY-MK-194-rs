@@ -11,6 +11,8 @@ use crate::registers::RegisterAddress;
 #[non_exhaustive]
 pub enum JSYMk194Error {
     /// A low-level error occurred during I/O operations, such as reading from or writing to the device.
+    /// This stores the portable error kind. With `defmt`, enable debug logging
+    /// to see the original transport error before conversion.
     Io(hal::ErrorKind),
     /// The device stopped responding before `read_exact` could fill the requested buffer.
     /// potential communication issue or misalignment in the expected response format.
@@ -75,7 +77,11 @@ impl<E: hal::Error> From<hal::ReadExactError<E>> for JSYMk194Error {
     fn from(read_exact_error: hal::ReadExactError<E>) -> Self {
         match read_exact_error {
             hal::ReadExactError::UnexpectedEof => JSYMk194Error::UnexpectedEof,
-            hal::ReadExactError::Other(io_error) => JSYMk194Error::Io(io_error.kind()),
+            hal::ReadExactError::Other(io_error) => {
+                #[cfg(feature = "defmt")]
+                defmt::debug!("Serial I/O failed: {:?}", defmt::Debug2Format(&io_error));
+                Self::Io(io_error.kind())
+            }
         }
     }
 }
@@ -100,12 +106,14 @@ impl defmt::Format for JSYMk194Error {
             ),
             JSYMk194Error::DeviceErrorResponse(function_code) => defmt::write!(
                 fmt,
-                "Device responded with an error function code: {:02X}",
+                "Device exception {:?} (0x{:02X})",
+                function_code,
                 u8::from(function_code.clone())
             ),
             JSYMk194Error::ModBusDeviceError(error_response) => defmt::write!(
                 fmt,
-                "Device responded with an error: Function Code: {:02X}, Error Code: {:02X}",
+                "Modbus exception {:?} (function 0x{:02X}, error 0x{:02X})",
+                error_response,
                 u8::from(error_response.function_code.clone()),
                 u8::from(error_response.error_code.clone())
             ),
