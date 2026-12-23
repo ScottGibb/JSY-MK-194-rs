@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4](https://github.com/ScottGibb/JSY-MK-194-rs/compare/v0.1.3...v0.1.4) - 2026-12-23
+
+### Fixed
+
+- propagate serial failures with ? and expose transport details in defmt
+- *(ci)* check semver separately for each supported runtime
+- *(deps)* bump cortex-m-rtic from 1.1.4 to 1.2.0 in /examples/rp2040
+- *(deps)* bump embassy-time from 0.5.1 to 0.5.2 in /examples/esp32c3
+- *(deps)* bump cortex-m from 0.7.9 to 0.7.10 in /examples/stm32f103
+- *(deps)* bump cortex-m from 0.7.9 to 0.7.10 in /examples/rp2040
+- *(deps)* bump defmt from 1.1.1 to 1.2.0 in /examples/esp32c3
+- *(deps)* bump defmt-rtt from 1.3.0 to 1.3.1 in /examples/stm32f103
+- *(deps)* bump defmt from 1.1.1 to 1.2.0 in /examples/stm32f103
+- *(deps)* bump defmt from 1.1.1 to 1.2.0 in /examples/rp2040
+- *(deps)* bump defmt-rtt from 1.3.0 to 1.3.1 in /examples/rp2040
+- *(deps)* bump cortex-m-rt from 0.7.6 to 0.7.7 in /examples/stm32f103
+- *(deps)* bump cortex-m-rt from 0.7.6 to 0.7.7 in /examples/rp2040
+- *(deps)* bump cortex-m from 0.7.8 to 0.7.9 in /examples/stm32f103
+- *(deps)* bump cortex-m from 0.7.8 to 0.7.9 in /examples/rp2040
+
+### Other
+
+- scope duplicate heading checks to changelog sections
+- *(deps)* bump marocchino/sticky-pull-request-comment from 3 to 4
+
 ## [0.1.3](https://github.com/ScottGibb/JSY-MK-194-rs/compare/v0.1.2...v0.1.3) - 2026-08-11
 
 ### Added
